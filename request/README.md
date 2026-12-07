@@ -211,7 +211,6 @@ Breeder --> UC18
 @enduml
 ```
 
-````
 ---
 <img width="1475" height="1686" alt="Рисунок1" src="https://github.com/user-attachments/assets/1af2860c-d8ce-42e3-8ab6-d62ed3da4438" />
 
@@ -221,7 +220,6 @@ Breeder --> UC18
 
 <img width="1781" height="1246" alt="Рисунок2" src="https://github.com/user-attachments/assets/8ea8e192-b7d1-411f-8301-123b4f36e73d" />
 
-````
 ---
 ##  Диаграмма 2 (//https://dbdiagram.io/d)
 

@@ -101,7 +101,7 @@
 
 ---
 
-##  Диаграмма (PlantUML)
+##  Диаграмма 1 (PlantUML)
 
 
 
@@ -211,7 +211,165 @@ Breeder --> UC18
 @enduml
 ```
 
+````
+---
+<img width="1475" height="1686" alt="Рисунок1" src="https://github.com/user-attachments/assets/1af2860c-d8ce-42e3-8ab6-d62ed3da4438" />
+
 ---
 
+##  С4
+
+<img width="1781" height="1246" alt="Рисунок2" src="https://github.com/user-attachments/assets/8ea8e192-b7d1-411f-8301-123b4f36e73d" />
 
 ````
+---
+##  Диаграмма 2 (//https://dbdiagram.io/d)
+
+```
+//https://dbdiagram.io/d
+
+// Зоомагазин: пользователи, товары, заказы, избранное,
+// услуги/записи, приюты/донаты, комментарии, доставка
+
+Table users {
+  id integer [primary key, increment]
+  first_nm varchar
+  last_nm varchar
+  middle_nm varchar
+  birth_dt date
+  phone_nm varchar
+  email varchar [unique]
+  address varchar
+  created_dttm datetime
+}
+
+Table categories {
+  category_id integer [primary key, increment]
+  category_nm varchar [not null]
+  parent_id integer
+}
+
+Table products {
+  product_id integer [primary key, increment]
+  category_id integer
+  product_nm varchar [not null]
+  price decimal(10,2) [not null]
+  description text
+  stock_quantity integer
+  is_active boolean
+  created_dttm datetime
+}
+
+Table orders {
+  order_id integer [primary key, increment]
+  user_id integer [not null]
+  order_dttm datetime
+  status varchar // created / paid / shipped / delivered / cancelled
+  total_amount decimal(10,2)
+  delivery_address varchar
+  payment_method varchar
+}
+
+// Промежуточная таблица заказ * продукт
+Table order_items {
+  order_item_id integer [primary key, increment]
+  order_id integer [not null]
+  product_id integer [not null]
+  quantity integer [not null]
+  price_at_order decimal(10,2) [not null]
+
+  indexes {
+    (order_id, product_id) [unique]
+  }
+}
+
+// Избранные товары пользователя
+Table favorites {
+  user_id integer [not null]
+  product_id integer [not null]
+  created_dttm datetime
+
+  indexes {
+    (user_id, product_id) [pk]
+  }
+}
+
+Table services {
+  service_id integer [primary key, increment]
+  service_nm varchar [not null]
+  price decimal(10,2)
+  duration_min integer
+  is_active boolean
+}
+
+// Запись пользователя на услугу
+Table appointments {
+  record_id integer [primary key, increment]
+  user_id integer [not null]
+  service_id integer [not null]
+  recording_dttm datetime [not null]
+  status varchar // booked / confirmed / completed / cancelled
+  comment text
+}
+
+Table shelters {
+  shelter_id integer [primary key, increment]
+  shelter_nm varchar [not null]
+  address varchar
+  phone_nm varchar
+}
+
+Table donations {
+  donation_id integer [primary key, increment]
+  user_id integer [not null]
+  shelter_id integer [not null]
+  donat_sum decimal(10,2) [not null]
+  donat_dttm datetime
+  status varchar // pending / paid / failed
+}
+
+Table product_comments {
+  comment_id integer [primary key, increment]
+  product_id integer [not null]
+  user_id integer [not null]
+  rating integer // 1..5
+  user_comment text
+  created_dttm datetime
+}
+
+Table deliveries {
+  delivery_id integer [primary key, increment]
+  order_id integer [not null, unique] // одна доставка на заказ
+  user_id integer [not null]
+  delivery_address varchar
+  delivery_dt date
+  status varchar // pending / in_transit / delivered / cancelled
+  tracking_nm varchar
+}
+
+Ref: products.category_id > categories.category_id
+Ref: categories.parent_id > categories.category_id
+
+Ref: orders.user_id > users.id
+
+Ref: order_items.order_id > orders.order_id
+Ref: order_items.product_id > products.product_id
+
+Ref: favorites.user_id > users.id
+Ref: favorites.product_id > products.product_id
+
+Ref: appointments.user_id > users.id
+Ref: appointments.service_id > services.service_id
+
+Ref: donations.user_id > users.id
+Ref: donations.shelter_id > shelters.shelter_id
+
+Ref: product_comments.user_id > users.id
+Ref: product_comments.product_id > products.product_id
+
+Ref: deliveries.order_id - orders.order_id
+Ref: deliveries.user_id > users.id
+```
+
+##  ВСТАВИТЬ СКРИН
+

@@ -1071,12 +1071,10 @@ Ref: deliveries.user_id > users.id
 openapi: 3.0.3
 
 info:
-  title: Зоология — Internet Shop API
+  title: Internet Shop API
   version: 1.0.0
   description: |
-    API интернет-магазина зоотоваров «Зоология».
-    Сгруппировано по доменным модулям. Соответствует C4 Container-диаграмме
-    и дорожной карте проекта.
+    API интернет-магазина зоотоваров.
   contact:
     name: Зоология
   license:
